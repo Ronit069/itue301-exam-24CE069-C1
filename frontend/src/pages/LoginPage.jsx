@@ -77,8 +77,13 @@ export default function LoginPage() {
 
   return (
     <div className="container">
-      <div className="card" style={{ maxWidth: '460px', margin: '0 auto' }}>
+      <div className="card auth-card">
         <h2>{isRegister ? 'Patient Registration' : 'MediSlot Login'}</h2>
+        <p className="auth-subtitle">
+          {isRegister
+            ? 'Create a patient account to book clinic and video visits.'
+            : 'Sign in to book appointments or manage clinic consultations.'}
+        </p>
         {error && <div className="alert-error">{error}</div>}
         {successMsg && <div className="alert-success">{successMsg}</div>}
 
@@ -132,15 +137,16 @@ export default function LoginPage() {
             </div>
           )}
 
-          <button type="submit" className="btn-primary" disabled={submitting}>
+          <button type="submit" className="btn-primary" style={{ width: '100%' }} disabled={submitting}>
             {submitting ? 'Please wait...' : isRegister ? 'Register' : 'Login'}
           </button>
         </form>
 
-        <div style={{ marginTop: '14px' }}>
+        <div className="auth-footer">
           <button
             type="button"
             className="btn-secondary"
+            style={{ width: '100%' }}
             onClick={() => {
               setIsRegister((prev) => !prev);
               setError('');

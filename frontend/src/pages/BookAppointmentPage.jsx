@@ -100,6 +100,9 @@ export default function BookAppointmentPage() {
     <div className="container">
       <div className="card">
         <h2>Book Appointment</h2>
+        <p className="page-subtitle">
+          Select an available doctor, date, time slot, and visit mode (20% off video consultations).
+        </p>
 
         {loadingDoctors && <p>Loading doctors...</p>}
         {error && <div className="alert-error">{error}</div>}

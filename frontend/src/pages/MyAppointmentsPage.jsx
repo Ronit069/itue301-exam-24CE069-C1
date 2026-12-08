@@ -102,6 +102,9 @@ export default function MyAppointmentsPage() {
   return (
     <div className="container">
       <h2>My Appointments</h2>
+      <p className="page-subtitle">
+        View your clinic and video bookings, filter by status or visit type, or cancel upcoming visits.
+      </p>
 
       <div className="card">
         <div className="filters-row">

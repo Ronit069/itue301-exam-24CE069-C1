@@ -71,19 +71,14 @@ export default function DoctorPanel() {
         {error && <div className="alert-error">{error}</div>}
         {message && <div className="alert-success">{message}</div>}
         {doctors.map((doc) => (
-          <div
-            key={doc._id}
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              padding: '8px 0',
-              borderBottom: '1px solid #f3f4f6',
-            }}
-          >
+          <div key={doc._id} className="doctor-row">
             <div>
-              <strong>{doc.name}</strong> ({doc.specialization}) —{' '}
-              {doc.isAvailable ? 'Available' : 'Unavailable'}
+              <strong>{doc.name}</strong> ({doc.specialization})
+              <span
+                className={`status-dot ${doc.isAvailable ? 'status-available' : 'status-unavailable'}`}
+              >
+                {doc.isAvailable ? 'Available' : 'Unavailable'}
+              </span>
             </div>
             <button
               type="button"
