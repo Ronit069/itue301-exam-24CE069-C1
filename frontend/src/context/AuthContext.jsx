@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useState } from 'react';
 
 const AuthContext = createContext(null);
 
@@ -20,7 +20,7 @@ function loadInitialAuth() {
 export function AuthProvider({ children }) {
   const [auth, setAuth] = useState(loadInitialAuth);
 
-  const login = (user, token) => {
+  const login = useCallback((user, token) => {
     const nextAuth = {
       user,
       token,
@@ -28,12 +28,12 @@ export function AuthProvider({ children }) {
     };
     setAuth(nextAuth);
     localStorage.setItem('medislot_auth', JSON.stringify(nextAuth));
-  };
+  }, []);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     setAuth({ user: null, token: null, role: null });
     localStorage.removeItem('medislot_auth');
-  };
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user: auth.user, token: auth.token, role: auth.role, login, logout }}>

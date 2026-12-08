@@ -85,7 +85,7 @@ Measured using `npm run build` (`vite v5.4.21`) before and after switching `Doct
 | Build Mode | Main JS Bundle File | Main Bundle Size (Raw / Gzip) | Separate `DoctorPanel` Chunk |
 | --- | --- | --- | --- |
 | Before lazy loading (eager import) | `dist/assets/index-CkYNzFBO.js` | `177.67 kB` (`57.21 kB` gzip) | None |
-| After lazy loading (`React.lazy` + `Suspense`) | `dist/assets/index-CeeIpO6j.js` | `176.96 kB` (`57.24 kB` gzip) | `dist/assets/DoctorPanel-CGP6x_Wp.js` (`2.04 kB` / `1.07 kB` gzip) |
+| After lazy loading (`React.lazy` + `Suspense`) | `dist/assets/index-9clQdPj1.js` | `177.10 kB` (`57.28 kB` gzip) | `dist/assets/DoctorPanel-MIhOMcpD.js` (`2.13 kB` / `1.08 kB` gzip) |
 
 ---
 

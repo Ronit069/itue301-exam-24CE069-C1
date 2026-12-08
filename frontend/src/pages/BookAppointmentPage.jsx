@@ -11,7 +11,13 @@ export default function BookAppointmentPage() {
 
   const [doctors, setDoctors] = useState([]);
   const [doctorId, setDoctorId] = useState('');
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(() => {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  });
   const [timeSlot, setTimeSlot] = useState(ALLOWED_SLOTS[0]);
   const [visitType, setVisitType] = useState('in-person');
 

@@ -14,9 +14,12 @@ export default function DoctorPanel() {
   useEffect(() => {
     if (role !== 'doctor') return;
     fetch(`${API_URL}/api/v1/doctors`)
-      .then((res) => res.json())
-      .then((data) => setDoctors(data.doctors || []))
-      .catch(() => setError('Failed to load doctors'));
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to load doctors');
+        setDoctors(data.doctors || []);
+      })
+      .catch((err) => setError(err.message || 'Failed to load doctors'));
   }, [role]);
 
   if (role !== 'doctor') {
